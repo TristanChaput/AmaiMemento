@@ -8,7 +8,7 @@ from typing import Iterator
 import yaml
 
 
-EXCLUDED_DIRECTORIES = {".git", ".obsidian", ".smart-env", "90-Archives"}
+EXCLUDED_DIRECTORIES = {".git", ".obsidian", ".smart-env", "90-Archives", "code", "node_modules", ".venv"}
 
 
 @dataclass(frozen=True)

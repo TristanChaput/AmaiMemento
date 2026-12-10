@@ -27,7 +27,13 @@ class VaultDiscoveryTests(unittest.TestCase):
     def test_excludes_archives_and_obsidian_internal_notes(self):
         with tempfile.TemporaryDirectory() as directory:
             vault = Path(directory)
-            for relative in ["90-Archives/old.md", ".obsidian/plugins/cache.md"]:
+            for relative in [
+                "90-Archives/old.md",
+                ".obsidian/plugins/cache.md",
+                "code/README.md",
+                "code/node_modules/pkg/README.md",
+                ".venv/lib/README.md",
+            ]:
                 path = vault / relative
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("# Ignore me", encoding="utf-8")
